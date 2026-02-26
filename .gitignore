@@ -1,6 +1,6 @@
 node_modules/
 .angular/
-dist/
+
 
 # Environment / Secrets
 .env
@@ -19,3 +19,4 @@ backend/ENV/
 **/__pycache__/
 **/*.py[cod]
 *$py.class
+
