@@ -1,0 +1,45 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Mark Attendance</h5>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Employee Name</label>
+        <input type="text" class="form-control" [value]="employeeName" readonly>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Employee ID</label>
+        <input type="text" class="form-control" [value]="employeeId" readonly>
+      </div>
+    </div>
+    
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Date</label>
+        <input 
+          type="date" 
+          class="form-control" 
+          [(ngModel)]="date">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Status</label>
+        <div class="btn-group w-100" role="group">
+          <input type="radio" class="btn-check" name="status" id="present" [(ngModel)]="status" value="Present">
+          <label class="btn btn-outline-success" for="present">Present</label>
+          
+          <input type="radio" class="btn-check" name="status" id="absent" [(ngModel)]="status" value="Absent">
+          <label class="btn btn-outline-danger" for="absent">Absent</label>
+        </div>
+      </div>
+    </div>
+    
+   
+    
+    <div class="row">
+      <div class="col-12">
+        <button class="btn btn-primary" (click)="markAttendance()">Mark Attendance</button>
+      </div>
+    </div>
+  </div>
+</div>

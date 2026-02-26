@@ -1,0 +1,67 @@
+<div class="container-fluid py-4">
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle mb-0 text-center">
+        <thead class="bg-light">
+          <tr>
+            <th class="text-start ps-4 py-3" style="min-width: 200px;">Employee</th>
+            @for (day of daysInMonth(); track day) {
+              <th class="py-2 border-0 small">{{ day }}</th>
+            }
+            <th class="py-2 border-0 small">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (emp of monthlyData()?.employees; track emp.employee_id) {
+            <tr>
+              <td class="text-start ps-4 fw-bold">
+                <div class="d-flex flex-column">
+                  <span>{{ emp.employee_name }}</span>
+                  <small class="text-muted fw-normal">#{{ emp.employee_id }}</small>
+                </div>
+              </td>
+              
+              @for (day of daysInMonth(); track day) {
+                <td class="p-2">
+                  <span [class.text-success]="getStatus(emp, day) === 'P'" 
+                        [class.text-danger]="getStatus(emp, day) === 'A'"
+                        class="fw-bold small">
+                    {{ getStatus(emp, day) }}
+                  </span>
+                </td>
+              }
+              
+              <td class="p-2">
+                <button class="btn btn-sm btn-primary" (click)="openAttendanceForm(emp)">
+                  <i class="bi bi-plus-circle"></i> Add Attendance
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Attendance Form Modal -->
+@if (showAttendanceForm()) {
+  <div class="modal fade show d-block" style="background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Mark Attendance</h5>
+          <button type="button" class="btn-close" (click)="closeAttendanceForm()"></button>
+        </div>
+        <div class="modal-body">
+          <app-attendance-row 
+            [employeeId]="selectedEmployee()?.employee_id"
+            [employeeName]="selectedEmployee()?.employee_name"
+            [date]="selectedDate()"
+            (onAttendanceSaved)="onAttendanceSaved()">
+          </app-attendance-row>
+        </div>
+      </div>
+    </div>
+  </div>
+}

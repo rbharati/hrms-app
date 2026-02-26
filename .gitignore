@@ -1,0 +1,21 @@
+node_modules/
+.angular/
+dist/
+
+# Environment / Secrets
+.env
+*.log
+venv/
+.venv/
+# Editor folders
+.vscode/
+.idea/
+
+backend/.env
+backend/env/
+backend/venv/
+backend/ENV/
+
+**/__pycache__/
+**/*.py[cod]
+*$py.class

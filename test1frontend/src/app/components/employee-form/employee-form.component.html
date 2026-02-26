@@ -1,0 +1,75 @@
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-white py-3">
+    <h5 class="mb-0 text-primary fw-bold">
+      <i class="bi bi-person-plus me-2"></i>Add New Employee
+    </h5>
+  </div>
+  <div class="card-body p-4">
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Employee ID</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light"><i class="bi bi-hash"></i></span>
+            <input type="text" formControlName="employeeId" class="form-control" 
+                   [class.is-invalid]="employeeForm.get('employeeId')?.touched && employeeForm.get('employeeId')?.invalid"
+                   placeholder="e.g. 1001">
+          </div>
+          @if (employeeForm.get('employeeId')?.touched && employeeForm.get('employeeId')?.invalid) {
+            <div class="text-danger small mt-1">Numeric ID is required.</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Full Name</label>
+          <input type="text" formControlName="fullName" class="form-control"
+                 [class.is-invalid]="employeeForm.get('fullName')?.touched && employeeForm.get('fullName')?.invalid"
+                 placeholder="Enter full name">
+          @if (employeeForm.get('fullName')?.touched && employeeForm.get('fullName')?.invalid) {
+            <div class="text-danger small mt-1">Please enter a valid name (min 3 chars).</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+            <input type="email" formControlName="email" class="form-control"
+                   [class.is-invalid]="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid"
+                   placeholder="name@company.com">
+          </div>
+          @if (employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid) {
+            <div class="text-danger small mt-1">Enter a valid corporate email.</div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Department</label>
+          <select formControlName="department" class="form-select"
+                  [class.is-invalid]="employeeForm.get('department')?.touched && employeeForm.get('department')?.invalid">
+            <option value="" disabled selected>Select Department</option>
+            <option value="IT">Information Technology</option>
+            <option value="HR">Human Resources</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        </div>
+
+        <div class="col-12 mt-4 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary px-4" (click)="employeeForm.reset()">Cancel</button>
+          <button type="submit" [disabled]="employeeForm.invalid || isSubmitting" class="btn btn-primary px-4 shadow-sm">
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+              Saving...
+            } @else {
+              <i class="bi bi-person-plus me-2"></i>
+              Save Employee
+            }
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
